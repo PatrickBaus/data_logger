@@ -10,7 +10,7 @@ from typing import Any
 
 import pytest
 import serial.tools.list_ports
-import serial_asyncio
+import serial_asyncio_fast
 
 from devices.connections import (
     EthernetConnection,
@@ -221,7 +221,7 @@ def test_serial_device_is_looked_up_on_connect(monkeypatch: pytest.MonkeyPatch) 
         raise ConnectionRefusedError("stop here")
 
     monkeypatch.setattr(serial.tools.list_ports, "comports", _ports((0x0403, 0x6001, "AC01QN76", "/dev/X")))
-    monkeypatch.setattr(serial_asyncio, "open_serial_connection", open_serial_connection)
+    monkeypatch.setattr(serial_asyncio_fast, "open_serial_connection", open_serial_connection)
     with pytest.raises(ConnectionRefusedError):
         asyncio.run(conn.connect())
     assert opened == ["/dev/X"]
@@ -250,7 +250,7 @@ def test_serial_messages_describe_the_port(
     async def open_serial_connection(url: str, **_kwargs: Any) -> None:
         raise ConnectionRefusedError(url)
 
-    monkeypatch.setattr(serial_asyncio, "open_serial_connection", open_serial_connection)
+    monkeypatch.setattr(serial_asyncio_fast, "open_serial_connection", open_serial_connection)
     conn = SerialConnection(**kwargs)
     with pytest.raises((ConnectionError, ConnectionRefusedError)):
         asyncio.run(conn.connect())  # looks up the tty, if configured by VID/PID
@@ -285,7 +285,7 @@ def test_serial_query(monkeypatch: pytest.MonkeyPatch) -> None:
             reader, writer = await asyncio.open_connection("127.0.0.1", port)
             return reader, _SerialWriter(writer)
 
-        monkeypatch.setattr(serial_asyncio, "open_serial_connection", open_serial_connection)
+        monkeypatch.setattr(serial_asyncio_fast, "open_serial_connection", open_serial_connection)
         conn = SerialConnection(tty="/dev/ttyFake", timeout=1)
         conn.read_terminator = b"\r"
         conn.write_terminator = b"\r\n"
@@ -463,7 +463,7 @@ def _serial_over_tcp(monkeypatch: pytest.MonkeyPatch, port: int) -> SerialConnec
         reader, writer = await asyncio.open_connection("127.0.0.1", port)
         return reader, _SerialWriter(writer)
 
-    monkeypatch.setattr(serial_asyncio, "open_serial_connection", open_serial_connection)
+    monkeypatch.setattr(serial_asyncio_fast, "open_serial_connection", open_serial_connection)
     return SerialConnection(tty="/dev/ttyFake", timeout=1)
 
 

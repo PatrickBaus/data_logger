@@ -24,7 +24,7 @@ import logging
 from typing import Any
 
 import serial.tools.list_ports
-import serial_asyncio
+import serial_asyncio_fast
 
 from devices.connections.base import Connection
 
@@ -73,7 +73,7 @@ class SerialConnection(Connection):
     timeout: float or None
         The default timeout in seconds. None uses 0.1 s.
     **kwargs
-        Passed to `serial_asyncio.open_serial_connection()`, for example the `baudrate`.
+        Passed to `serial_asyncio_fast.open_serial_connection()`, for example the `baudrate`.
     """
 
     @property
@@ -124,7 +124,7 @@ class SerialConnection(Connection):
             if self.__tty is None:
                 raise ConnectionError(f"No serial device found with {self}.")
         self.__reader, self.__writer = await asyncio.wait_for(
-            serial_asyncio.open_serial_connection(url=self.__tty, **self.__kwargs), timeout=self.timeout
+            serial_asyncio_fast.open_serial_connection(url=self.__tty, **self.__kwargs), timeout=self.timeout
         )
         self.__writer.transport.serial.reset_input_buffer()  # type: ignore[union-attr]
         self.__logger.info("Serial connection established to %s", self)
