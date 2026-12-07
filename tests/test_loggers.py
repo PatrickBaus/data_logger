@@ -12,10 +12,10 @@ from typing import Any
 import pytest
 from tinkerforge_async import base58decode
 
-import logger.logger as logger_module
-from devices import Wavemaster
-from errors import ConfigurationError
-from logger.logger import (
+import data_logger.logger.logger as logger_module
+from data_logger.devices import Wavemaster
+from data_logger.errors import ConfigurationError
+from data_logger.logger.logger import (
     DataEvent,
     EE07Logger,
     Fluke1524Logger,

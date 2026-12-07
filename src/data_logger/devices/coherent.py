@@ -21,7 +21,7 @@ from decimal import Decimal, InvalidOperation
 from types import TracebackType
 from typing import Self, Type
 
-from devices.connections import Connection
+from data_logger.devices.connections import Connection
 
 
 class Wavemaster:

@@ -23,7 +23,7 @@ import asyncio
 import logging
 from typing import Any
 
-from devices.connections.base import Connection
+from data_logger.devices.connections.base import Connection
 
 
 class EthernetConnection(Connection):

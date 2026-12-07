@@ -8,8 +8,8 @@ from typing import Any
 
 import pytest
 
-from errors import ConfigurationError
-from logger.logger import LoggingDevice, PostReadCommand, evaluate_delay
+from data_logger.errors import ConfigurationError
+from data_logger.logger.logger import LoggingDevice, PostReadCommand, evaluate_delay
 
 from .fakes import UUID_A, FakeDevice
 

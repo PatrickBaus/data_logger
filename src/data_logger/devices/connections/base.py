@@ -25,7 +25,7 @@ from __future__ import annotations
 import asyncio
 from abc import ABC, abstractmethod
 
-from devices.errors import NotConnectedError
+from data_logger.devices.errors import NotConnectedError
 
 
 class Connection(ABC):

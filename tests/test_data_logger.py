@@ -5,6 +5,8 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
+import runpy
+import sys
 from collections.abc import Iterator
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -13,7 +15,8 @@ from typing import Any
 import pytest
 
 import data_logger
-from data_logger import DataGenerator, LoggingDaemon
+from data_logger import daemon as daemon_module
+from data_logger.daemon import DataGenerator, LoggingDaemon
 
 from .fakes import FakeSensor, raises, returns
 
@@ -127,8 +130,20 @@ def test_daemon_stops_when_cancelled() -> None:
 def test_main_without_config_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
     with pytest.raises(SystemExit) as exc_info:
-        data_logger.main(["-c", "does_not_exist.yml"])
+        daemon_module.main(["-c", "does_not_exist.yml"])
     assert exc_info.value.code == 1
+
+
+@pytest.mark.parametrize("option", ["-v", "--version"])
+def test_python_m_data_logger_prints_the_version(
+    option: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """`python -m data_logger` runs main(), like the command `data_logger` installed by `pip install .`."""
+    monkeypatch.setattr(sys, "argv", ["data_logger", option])
+    with pytest.raises(SystemExit) as exc_info:
+        runpy.run_module("data_logger", run_name="__main__", alter_sys=True)
+    assert exc_info.value.code == 0
+    assert capsys.readouterr().out == f"data_logger version {data_logger.__version__}\n"
 
 
 @pytest.fixture(name="sleeps")
@@ -152,8 +167,8 @@ def test_daemon_gives_up_after_invalid_startup_data(sleeps: list[float]) -> None
     daemon = LoggingDaemon(logging_devices=[sensor], endpoints={}, reconnect_interval=7)
     with pytest.raises(ValueError, match="stale reply"):
         asyncio.run(daemon.run())
-    assert sensor.connect_calls == 1 + data_logger.MAX_STARTUP_RETRIES
-    assert sleeps == [7] * data_logger.MAX_STARTUP_RETRIES
+    assert sensor.connect_calls == 1 + daemon_module.MAX_STARTUP_RETRIES
+    assert sleeps == [7] * daemon_module.MAX_STARTUP_RETRIES
     assert not sensor.connected
 
 
@@ -211,7 +226,7 @@ def fixture_root_handlers() -> Iterator[None]:
 @pytest.mark.usefixtures("root_handlers")
 def test_error_log_is_named_by_the_start_time(tmp_path: Path) -> None:
     """Each run gets its own error log, like the data file. It used to be errors.log, appended to by every run."""
-    data_logger.setup_error_log(str(tmp_path / "logs" / "errors_{date}.log"))
+    daemon_module.setup_error_log(str(tmp_path / "logs" / "errors_{date}.log"))
     logs = tmp_path / "logs"
     assert not list(logs.iterdir())  # The file is created by the first error, not at startup
     logging.getLogger("test").info("not an error")
@@ -226,7 +241,7 @@ def test_error_log_is_named_by_the_start_time(tmp_path: Path) -> None:
 @pytest.mark.usefixtures("root_handlers")
 def test_error_log_without_date_is_appended_to(tmp_path: Path) -> None:
     for message in ("first run", "second run"):
-        handler = data_logger.setup_error_log(str(tmp_path / "errors.log"))
+        handler = daemon_module.setup_error_log(str(tmp_path / "errors.log"))
         logging.getLogger("test").error(message)
         logging.getLogger().removeHandler(handler)
         handler.close()
@@ -246,7 +261,7 @@ def test_main_writes_errors_to_the_configured_log(
         logging.getLogger("test").error("logged during the run")
 
     monkeypatch.setattr(LoggingDaemon, "run", run)
-    data_logger.main(["-c", "config.yml"])
+    daemon_module.main(["-c", "config.yml"])
 
     (log,) = (tmp_path / "logs").glob("run_*.log") if configured else tmp_path.glob("errors_*.log")
     assert "logged during the run" in log.read_text(encoding="utf-8")
@@ -279,5 +294,5 @@ def test_main_exits_quietly_when_stopped(
         raise stop()
 
     monkeypatch.setattr(LoggingDaemon, "run", run)
-    data_logger.main(["-c", "config.yml"])  # does not raise
+    daemon_module.main(["-c", "config.yml"])  # does not raise
     assert "Datalogger terminated." in caplog.text

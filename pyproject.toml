@@ -42,32 +42,30 @@ dependencies = [
 
 # `pip install .` installs the logger as the command `data_logger`
 [project.scripts]
-data_logger = "data_logger:main"
+data_logger = "data_logger.daemon:main"
 
 [project.urls]
 "Homepage" = "https://github.com/PatrickBaus/data_logger"
 "Bug Tracker" = "https://github.com/PatrickBaus/data_logger/issues"
 "Download" = "https://github.com/PatrickBaus/data_logger/releases"
 
-# The logger is an application, not a library. These are the modules and packages of the flat layout. They are listed
-# explicitly, because the automatic discovery refuses a flat layout with several top-level packages.
-[tool.setuptools]
-# _version.py is written by setuptools-scm, see [tool.setuptools_scm]
-py-modules = ["_version", "data_logger", "errors"]
-packages = ["devices", "devices.connections", "endpoints", "factories", "logger"]
+# The logger is the package data_logger in src/. The src layout keeps the tests from importing the checkout by accident
+# instead of the installed package.
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.setuptools_scm]
 # The version is taken from the git tag of the release, e.g. 1.0.0. Commits after a tag get a development version
-# like 1.0.1.dev3. It is written to _version.py when the logger is installed, see the setup in README.md. That file is
-# not tracked by git.
-version_file = "_version.py"
+# like 1.0.1.dev3. It is written to src/data_logger/_version.py when the logger is installed, see the setup in
+# README.md. That file is not tracked by git.
+version_file = "src/data_logger/_version.py"
 # Leave out the "+g<commit hash>" local version part, like the libraries do
 local_scheme = "no-local-version"
 
 [tool.coverage.run]
 # Measure only the application, not the tests
-source = ["."]
-omit = ["tests/*", "_version.py"]
+source = ["src"]
+omit = ["src/data_logger/_version.py"]
 branch = true
 # Required by python-coverage-comment-action, it matches the paths in .coverage against the files of the repository
 relative_files = true
@@ -77,7 +75,7 @@ show_missing = true
 # Every line and branch must be tested. pytest-cov uses this, so "pytest --cov" fails below 100 %.
 fail_under = 100
 exclude_also = [
-    # Runs the logger as a script. The tests call main() instead.
+    # Runs the logger with `python -m data_logger`. The tests call main() instead.
     'if __name__ == "__main__":',
 ]
 
@@ -110,6 +108,8 @@ target-version = ["py312"]
 
 [tool.mypy]
 python_version = "3.12"
+# The tests import the package from src/
+mypy_path = "src"
 strict = true
 
 [[tool.mypy.overrides]]
@@ -118,8 +118,9 @@ module = ["gpib_ctypes.*"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
-# The application is not installed as a package, so make the modules of the checkout importable
-pythonpath = ["."]
+# Test the package in src/, even if the logger is installed elsewhere. _version.py must have been written by installing
+# the logger, see the setup in README.md.
+pythonpath = ["src"]
 testpaths = ["tests"]
 filterwarnings = [
     # gpib-ctypes warns on import if linux-gpib is not installed. The tests do not need it.

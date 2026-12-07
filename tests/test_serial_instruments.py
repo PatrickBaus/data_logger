@@ -9,8 +9,8 @@ from typing import Any
 
 import pytest
 
-from devices import EE07, LDT5948, Wavemaster
-from devices.ilx import LdtMode
+from data_logger.devices import EE07, LDT5948, Wavemaster
+from data_logger.devices.ilx import LdtMode
 
 from .fakes import FakeConnection
 

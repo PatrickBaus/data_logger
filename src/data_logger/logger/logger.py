@@ -34,7 +34,7 @@ from uuid import UUID
 from tinkerforge_async import IPConnectionAsync, base58decode
 from tinkerforge_async.bricklet_humidity_v2 import BrickletHumidityV2
 
-from devices import (
+from data_logger.devices import (
     EE07,
     LDT5948,
     EthernetConnection,
@@ -50,7 +50,7 @@ from devices import (
     SerialConnection,
     Wavemaster,
 )
-from errors import ConfigurationError
+from data_logger.errors import ConfigurationError
 
 
 @dataclass(frozen=True)

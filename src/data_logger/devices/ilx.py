@@ -20,7 +20,7 @@ import asyncio
 from decimal import Decimal, InvalidOperation
 from enum import Enum
 
-from devices.connections import Connection
+from data_logger.devices.connections import Connection
 
 
 class LdtMode(Enum):
