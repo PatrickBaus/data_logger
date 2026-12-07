@@ -37,8 +37,12 @@ git clone https://github.com/PatrickBaus/data_logger.git
 cd data_logger
 python3 -m venv env
 source env/bin/activate
-pip install -r requirements.txt
+pip install .
 ```
+
+This installs the logger with its dependencies as the command `data_logger`. The version of the logger is taken from
+the git tags, see [Versioning](#versioning), which `git clone` fetches by default. After updating the checkout, e.g.
+with `git pull`, run `pip install .` again to install the new version.
 
 Instruments using a GPIB card additionally need [linux-gpib](https://linux-gpib.sourceforge.io/) installed on the
 host. The [Prologix](https://prologix.biz/) Ethernet adapter does not need any drivers.
@@ -46,7 +50,7 @@ host. The [Prologix](https://prologix.biz/) Ethernet adapter does not need any d
 ## Usage
 Write a configuration file (see below), then start the logger:
 ```bash
-python3 data_logger.py --config_file config.yml
+data_logger --config_file config.yml
 ```
 
 Stop it with `Ctrl+C`, `SIGTERM` or `SIGHUP`. The logger waits up to 3 seconds for each endpoint to write the queued
@@ -232,6 +236,15 @@ The tests must cover every line and branch of the code: `pytest --cov` fails bel
 Coverage" workflow of pull requests.
 
 Before committing, `pre-commit run --all-files` runs black, isort, pylint and mypy.
+
+## Versioning
+I use [SemVer](http://semver.org/) for versioning. For the versions available, see the
+[tags on this repository](https://github.com/PatrickBaus/data_logger/tags).
+
+The version is not stored in the source code. It is taken from the git tag by
+[setuptools-scm](https://setuptools-scm.readthedocs.io/). To release a new version, push a new tag, e.g. `0.12.0`.
+Commits after a tag get a development version like `0.12.1.dev3`. The version is written to `_version.py`, which is
+not tracked by git, when the logger is installed (see [Setup](#setup)).
 
 ## License
 This project is licensed under the GPL v3 license - see the [LICENSE](LICENSE) file for details.
