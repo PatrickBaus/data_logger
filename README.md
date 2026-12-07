@@ -37,12 +37,11 @@ git clone https://github.com/PatrickBaus/data_logger.git
 cd data_logger
 python3 -m venv env
 source env/bin/activate
-pip install -r requirements.txt
-pip install setuptools-scm
-python3 -m setuptools_scm --force-write-version-files
+pip install -r requirements.txt && pip install --no-deps --no-build-isolation -e .
 ```
 
-The last two lines write the version of the logger to `_version.py`, see [Versioning](#versioning). The clone must
+The second command installs the logger in place. It writes the version of the logger to `_version.py`, see
+[Versioning](#versioning), and uses the setuptools and setuptools-scm installed by the first command. The clone must
 include the git tags, which `git clone` fetches by default.
 
 Instruments using a GPIB card additionally need [linux-gpib](https://linux-gpib.sourceforge.io/) installed on the
@@ -245,8 +244,7 @@ I use [SemVer](http://semver.org/) for versioning. For the versions available, s
 The version is not stored in the source code. It is taken from the git tag by
 [setuptools-scm](https://setuptools-scm.readthedocs.io/). To release a new version, push a new tag, e.g. `0.12.0`.
 Commits after a tag get a development version like `0.12.1.dev3`. The version is written to `_version.py`, which is
-not tracked by git, by `python3 -m setuptools_scm --force-write-version-files` or when the logger is installed with
-`pip install .`.
+not tracked by git, when the logger is installed (see [Setup](#setup)).
 
 ## License
 This project is licensed under the GPL v3 license - see the [LICENSE](LICENSE) file for details.
