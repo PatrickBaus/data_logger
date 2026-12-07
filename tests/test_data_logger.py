@@ -224,6 +224,19 @@ def fixture_root_handlers() -> Iterator[None]:
 
 
 @pytest.mark.usefixtures("root_handlers")
+def test_console_log_leaves_out_the_name_of_the_logger(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The console shows the time, the level and the message, like database_logger, not "INFO:data_logger.daemon:"."""
+    settings: dict[str, Any] = {}
+    monkeypatch.setattr(logging, "basicConfig", settings.update)
+
+    daemon_module.setup_logging()
+
+    assert settings["level"] == logging.INFO
+    formatter = logging.Formatter(fmt=settings["format"], datefmt=settings["datefmt"])
+    record = logging.LogRecord("data_logger.daemon", logging.INFO, __file__, 1, "1.5,2", None, None)
+    assert re.fullmatch(r"\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{3} INFO     1\.5,2", formatter.format(record))
+
+
 def test_error_log_is_named_by_the_start_time(tmp_path: Path) -> None:
     """Each run gets its own error log, like the data file. It used to be errors.log, appended to by every run."""
     daemon_module.setup_error_log(str(tmp_path / "logs" / "errors_{date}.log"))
