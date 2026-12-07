@@ -37,12 +37,12 @@ git clone https://github.com/PatrickBaus/data_logger.git
 cd data_logger
 python3 -m venv env
 source env/bin/activate
-pip install -r requirements.txt && pip install --no-deps --no-build-isolation -e .
+pip install .
 ```
 
-The second command installs the logger in place. It writes the version of the logger to `_version.py`, see
-[Versioning](#versioning), and uses the setuptools and setuptools-scm installed by the first command. The clone must
-include the git tags, which `git clone` fetches by default.
+This installs the logger with its dependencies as the command `data_logger`. The version of the logger is taken from
+the git tags, see [Versioning](#versioning), which `git clone` fetches by default. After updating the checkout, e.g.
+with `git pull`, run `pip install .` again to install the new version.
 
 Instruments using a GPIB card additionally need [linux-gpib](https://linux-gpib.sourceforge.io/) installed on the
 host. The [Prologix](https://prologix.biz/) Ethernet adapter does not need any drivers.
@@ -50,7 +50,7 @@ host. The [Prologix](https://prologix.biz/) Ethernet adapter does not need any d
 ## Usage
 Write a configuration file (see below), then start the logger:
 ```bash
-python3 data_logger.py --config_file config.yml
+data_logger --config_file config.yml
 ```
 
 Stop it with `Ctrl+C`, `SIGTERM` or `SIGHUP`. The logger waits up to 3 seconds for each endpoint to write the queued

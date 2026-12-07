@@ -35,6 +35,10 @@ dependencies = [
     "tinkerforge-async",
 ]
 
+# `pip install .` installs the logger as the command `data_logger`
+[project.scripts]
+data_logger = "data_logger:main"
+
 [project.urls]
 "Homepage" = "https://github.com/PatrickBaus/data_logger"
 "Bug Tracker" = "https://github.com/PatrickBaus/data_logger/issues"

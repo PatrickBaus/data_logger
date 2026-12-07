@@ -5,8 +5,5 @@ prologix-gpib-async~=1.7.0
 pydantic~=2.14.4
 pyserial-asyncio-fast~=0.16
 PyYAML~=6.0.4
-# Install the logger with `pip install --no-deps --no-build-isolation -e .`, which writes _version.py
-setuptools~=84.2.1
-setuptools-scm~=10.3.4
 simplejson~=4.3.0
 tinkerforge-async~=3.0.0
