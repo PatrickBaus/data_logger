@@ -6,8 +6,8 @@ import asyncio
 from collections.abc import Callable, Mapping
 from uuid import UUID
 
-from devices.connections import Connection
-from logger.logger import DataEvent
+from data_logger.devices.connections import Connection
+from data_logger.logger.logger import DataEvent
 
 UUID_A = UUID("15d9f44c-03b4-465b-b596-4cb623d57199")
 

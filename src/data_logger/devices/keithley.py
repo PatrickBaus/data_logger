@@ -21,7 +21,7 @@ import logging
 from datetime import UTC, datetime, timezone
 from typing import overload
 
-from devices.connections import Connection, GpibConnection, PrologixGpibConnection
+from data_logger.devices.connections import Connection, GpibConnection, PrologixGpibConnection
 
 
 class KeithleyDMM6500:

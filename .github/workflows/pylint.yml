@@ -46,4 +46,4 @@ jobs:
           python3 -m pip install --group lint
       - name: Run pylint
         run: |
-          pylint --reports n data_logger.py errors.py devices endpoints factories logger tests
+          pylint --reports n src tests

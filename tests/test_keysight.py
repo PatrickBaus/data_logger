@@ -10,7 +10,7 @@ from typing import Any
 
 import pytest
 
-from devices import Hp3458A, Keysight34470A
+from data_logger.devices import Hp3458A, Keysight34470A
 
 from .fakes import FakeConnection
 

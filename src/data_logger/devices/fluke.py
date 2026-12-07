@@ -23,7 +23,7 @@ from decimal import Decimal, InvalidOperation
 from enum import Enum, unique
 from typing import TypeAlias
 
-from devices.connections import Connection
+from data_logger.devices.connections import Connection
 
 
 class InvalidDataError(ValueError):

@@ -10,7 +10,7 @@ from typing import Any
 
 import pytest
 
-from devices import GpibConnection, Keithley26xxB, Keithley2002, KeithleyDMM6500
+from data_logger.devices import GpibConnection, Keithley26xxB, Keithley2002, KeithleyDMM6500
 
 from .fakes import FakeConnection
 

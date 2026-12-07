@@ -23,7 +23,7 @@ from typing import Any
 
 from prologix_gpib_async import AsyncPrologixGpibEthernetController
 
-from devices.connections.base import Connection
+from data_logger.devices.connections.base import Connection
 
 
 class PrologixGpibConnection(Connection):

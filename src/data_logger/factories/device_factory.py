@@ -4,7 +4,7 @@ This file contains the logger factory, that produces loggers using the parameter
 
 from typing import Any
 
-from logger import (
+from data_logger.logger import (
     EE07Logger,
     Fluke1524Logger,
     Fluke1590Logger,
@@ -17,7 +17,7 @@ from logger import (
     LDT5948Logger,
     TinkerforgeLogger,
 )
-from logger.logger import LoggingDevice
+from data_logger.logger.logger import LoggingDevice
 
 from .generic_factory import DriverFactory
 

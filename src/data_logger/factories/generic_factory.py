@@ -1,6 +1,6 @@
 from typing import Any, Generic, Protocol, TypeVar
 
-from errors import UnknownDriverError
+from data_logger.errors import UnknownDriverError
 
 
 class Driver(Protocol):  # pylint: disable=too-few-public-methods

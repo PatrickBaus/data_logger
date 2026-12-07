@@ -12,16 +12,16 @@ import pytest
 import serial.tools.list_ports
 import serial_asyncio_fast
 
-from devices.connections import (
+from data_logger.devices.connections import (
     EthernetConnection,
     GpibConnection,
     PrologixGpibConnection,
     SerialConnection,
     find_device_by_vid,
 )
-from devices.connections import gpib as gpib_module
-from devices.connections import prologix as prologix_module
-from devices.errors import NotConnectedError
+from data_logger.devices.connections import gpib as gpib_module
+from data_logger.devices.connections import prologix as prologix_module
+from data_logger.devices.errors import NotConnectedError
 
 from .fakes import FakeConnection
 

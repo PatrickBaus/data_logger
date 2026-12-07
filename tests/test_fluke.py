@@ -10,8 +10,8 @@ from typing import Any
 
 import pytest
 
-from devices import Fluke1524, Fluke1590
-from devices.fluke import LineTerminator, SamplingMode
+from data_logger.devices import Fluke1524, Fluke1590
+from data_logger.devices.fluke import LineTerminator, SamplingMode
 
 from .fakes import FakeConnection
 

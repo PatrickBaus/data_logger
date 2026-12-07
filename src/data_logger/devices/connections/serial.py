@@ -26,7 +26,7 @@ from typing import Any
 import serial.tools.list_ports
 import serial_asyncio_fast
 
-from devices.connections.base import Connection
+from data_logger.devices.connections.base import Connection
 
 
 def find_device_by_vid(vid: int, pid: int, serial_number: str | None = None) -> str | None:

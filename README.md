@@ -55,6 +55,8 @@ Write a configuration file (see below), then start the logger:
 data_logger --config_file config.yml
 ```
 
+`python3 -m data_logger --config_file config.yml` does the same.
+
 Stop it with `Ctrl+C`, `SIGTERM` or `SIGHUP`. The logger waits up to 3 seconds for each endpoint to write the queued
 data and disconnects the instruments before it exits.
 

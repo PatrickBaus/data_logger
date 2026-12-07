@@ -10,7 +10,7 @@ from decimal import Decimal
 
 import pytest
 
-from devices import (
+from data_logger.devices import (
     EE07,
     LDT5948,
     Fluke1524,
@@ -21,8 +21,8 @@ from devices import (
     KeithleyDMM6500,
     Keysight34470A,
 )
-from devices.connections import Connection
-from devices.fluke import InvalidDataError
+from data_logger.devices.connections import Connection
+from data_logger.devices.fluke import InvalidDataError
 
 from .fakes import FakeConnection
 

@@ -19,7 +19,7 @@
 import asyncio
 from decimal import Decimal, InvalidOperation
 
-from devices.connections import Connection
+from data_logger.devices.connections import Connection
 
 
 class EE07:

@@ -12,8 +12,8 @@ from types import TracebackType
 import aiofiles
 from aiofiles.threadpool.text import AsyncTextIOWrapper
 
-from _version import __version__
-from logger.logger import DataEvent
+from data_logger._version import __version__
+from data_logger.logger.logger import DataEvent
 
 
 class Filewriter:

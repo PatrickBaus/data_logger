@@ -23,7 +23,7 @@ from typing import Any
 
 from async_gpib import AsyncGpib
 
-from devices.connections.base import Connection
+from data_logger.devices.connections.base import Connection
 
 
 class GpibConnection(Connection):

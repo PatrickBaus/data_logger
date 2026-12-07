@@ -22,7 +22,7 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from typing import overload
 
-from devices.connections import Connection
+from data_logger.devices.connections import Connection
 
 
 class Hp3458A:

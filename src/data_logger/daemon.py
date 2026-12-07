@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 # ##### BEGIN GPL LICENSE BLOCK #####
 #
 # Copyright (C) 2021  Patrick Baus
@@ -40,10 +39,10 @@ from typing import Any, Protocol, Self, cast
 
 import yaml
 
-from _version import __version__
-from endpoints import Filewriter
-from factories import device_factory, endpoint_factory
-from logger.logger import DataEvent
+from data_logger._version import __version__
+from data_logger.endpoints import Filewriter
+from data_logger.factories import device_factory, endpoint_factory
+from data_logger.logger.logger import DataEvent
 
 DEFAULT_WAIT_TIMEOUT = 10  # in seconds
 DEFAULT_RECONNECT_INTERVAL = 5  # in seconds
@@ -286,6 +285,8 @@ class LoggingDaemon:  # pylint: disable=too-few-public-methods
 def init_argparse() -> argparse.ArgumentParser:
     """Create the command line parser."""
     arg_parser = argparse.ArgumentParser(
+        # The name of the command installed by `pip install .`, also when started with `python -m data_logger`
+        prog="data_logger",
         usage="%(prog)s [-c config_file]",
         description="Read sensors and push the data to one or more endpoints.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
@@ -378,7 +379,3 @@ def main(argv: Sequence[str] | None = None) -> None:
         pass
     finally:
         logging.getLogger(__name__).info("Datalogger terminated. Have fun analyzing the data.")
-
-
-if __name__ == "__main__":
-    main()

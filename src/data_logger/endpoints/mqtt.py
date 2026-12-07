@@ -19,7 +19,7 @@ from paho.mqtt.enums import ConnackCode
 from paho.mqtt.reasoncodes import ReasonCode
 from pydantic import BaseModel, field_validator
 
-from logger.logger import DataEvent
+from data_logger.logger.logger import DataEvent
 
 # A regular expression to match a hostname with an optional port.
 # It adheres to RFC 1035 (https://www.rfc-editor.org/rfc/rfc1035) and matches ports

@@ -8,9 +8,9 @@ from decimal import Decimal
 
 import pytest
 
-from errors import UnknownDriverError
-from factories import device_factory
-from logger.logger import DataEvent, Keithley2002ScannerLogger, Keysight34470ALogger, to_decimal
+from data_logger.errors import UnknownDriverError
+from data_logger.factories import device_factory
+from data_logger.logger.logger import DataEvent, Keithley2002ScannerLogger, Keysight34470ALogger, to_decimal
 
 from .fakes import UUID_A, event
 

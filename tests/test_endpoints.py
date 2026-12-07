@@ -17,8 +17,8 @@ from paho.mqtt.packettypes import PacketTypes
 from paho.mqtt.reasoncodes import ReasonCode
 from pydantic import ValidationError
 
-from endpoints import Filewriter, MqttWriter
-from endpoints.mqtt import MQTTParams
+from data_logger.endpoints import Filewriter, MqttWriter
+from data_logger.endpoints.mqtt import MQTTParams
 
 from .fakes import event
 
@@ -326,7 +326,7 @@ def get_log(caplog: pytest.LogCaptureFixture) -> list[tuple[int, str]]:
     return [
         (record.levelno, record.getMessage())
         for record in caplog.records
-        if record.name == "endpoints.mqtt" and record.levelno >= logging.WARNING
+        if record.name == "data_logger.endpoints.mqtt" and record.levelno >= logging.WARNING
     ]
 
 
