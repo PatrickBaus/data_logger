@@ -22,7 +22,7 @@
 | devices/keysight.py                 |      131 |        0 |        2 |        0 |     100% |           |
 | endpoints/\_\_init\_\_.py           |        3 |        0 |        0 |        0 |     100% |           |
 | endpoints/filewriter.py             |       66 |        0 |       14 |        0 |     100% |           |
-| endpoints/mqtt.py                   |      113 |        0 |       28 |        0 |     100% |           |
+| endpoints/mqtt.py                   |      119 |        0 |       30 |        0 |     100% |           |
 | errors.py                           |        4 |        0 |        0 |        0 |     100% |           |
 | factories/\_\_init\_\_.py           |        3 |        0 |        0 |        0 |     100% |           |
 | factories/device\_factory.py        |       16 |        0 |        0 |        0 |     100% |           |
@@ -30,7 +30,7 @@
 | factories/generic\_factory.py       |       17 |        0 |        0 |        0 |     100% |           |
 | logger/\_\_init\_\_.py              |        2 |        0 |        0 |        0 |     100% |           |
 | logger/logger.py                    |      350 |        0 |       32 |        0 |     100% |           |
-| **TOTAL**                           | **1604** |    **0** |  **154** |    **0** | **100%** |           |
+| **TOTAL**                           | **1610** |    **0** |  **156** |    **0** | **100%** |           |
 
 
 ## Setup coverage badge
