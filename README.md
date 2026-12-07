@@ -6,7 +6,7 @@
 |----------------------------------------------------- | -------: | -------: | -------: | -------: | -------: | --------: |
 | src/data\_logger/\_\_init\_\_.py                     |        2 |        0 |        0 |        0 |     100% |           |
 | src/data\_logger/\_\_main\_\_.py                     |        1 |        0 |        0 |        0 |     100% |           |
-| src/data\_logger/daemon.py                           |      169 |        0 |       24 |        0 |     100% |           |
+| src/data\_logger/daemon.py                           |      171 |        0 |       24 |        0 |     100% |           |
 | src/data\_logger/devices/\_\_init\_\_.py             |        8 |        0 |        0 |        0 |     100% |           |
 | src/data\_logger/devices/coherent.py                 |       44 |        0 |        0 |        0 |     100% |           |
 | src/data\_logger/devices/connections/\_\_init\_\_.py |        6 |        0 |        0 |        0 |     100% |           |
@@ -31,7 +31,7 @@
 | src/data\_logger/factories/generic\_factory.py       |       17 |        0 |        0 |        0 |     100% |           |
 | src/data\_logger/logger/\_\_init\_\_.py              |        2 |        0 |        0 |        0 |     100% |           |
 | src/data\_logger/logger/logger.py                    |      350 |        0 |       32 |        0 |     100% |           |
-| **TOTAL**                                            | **1612** |    **0** |  **156** |    **0** | **100%** |           |
+| **TOTAL**                                            | **1614** |    **0** |  **156** |    **0** | **100%** |           |
 
 
 ## Setup coverage badge
