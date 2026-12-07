@@ -2,34 +2,36 @@
 
 [Full report](https://htmlpreview.github.io/?https://github.com/PatrickBaus/data_logger/blob/python-coverage-comment-action-data/htmlcov/index.html)
 
-| Name                                |    Stmts |     Miss |   Branch |   BrPart |    Cover |   Missing |
-|------------------------------------ | -------: | -------: | -------: | -------: | -------: | --------: |
-| data\_logger.py                     |      169 |        0 |       24 |        0 |     100% |           |
-| devices/\_\_init\_\_.py             |        8 |        0 |        0 |        0 |     100% |           |
-| devices/coherent.py                 |       44 |        0 |        0 |        0 |     100% |           |
-| devices/connections/\_\_init\_\_.py |        6 |        0 |        0 |        0 |     100% |           |
-| devices/connections/base.py         |       76 |        0 |       14 |        0 |     100% |           |
-| devices/connections/ethernet.py     |       47 |        0 |        0 |        0 |     100% |           |
-| devices/connections/gpib.py         |       29 |        0 |        0 |        0 |     100% |           |
-| devices/connections/prologix.py     |       33 |        0 |        0 |        0 |     100% |           |
-| devices/connections/serial.py       |       72 |        0 |       18 |        0 |     100% |           |
-| devices/e\_plus\_e.py               |       41 |        0 |        0 |        0 |     100% |           |
-| devices/errors.py                   |        1 |        0 |        0 |        0 |     100% |           |
-| devices/fluke.py                    |      158 |        0 |       12 |        0 |     100% |           |
-| devices/ilx.py                      |       94 |        0 |        4 |        0 |     100% |           |
-| devices/keithley.py                 |      115 |        0 |        6 |        0 |     100% |           |
-| devices/keysight.py                 |      131 |        0 |        2 |        0 |     100% |           |
-| endpoints/\_\_init\_\_.py           |        3 |        0 |        0 |        0 |     100% |           |
-| endpoints/filewriter.py             |       66 |        0 |       14 |        0 |     100% |           |
-| endpoints/mqtt.py                   |      119 |        0 |       30 |        0 |     100% |           |
-| errors.py                           |        4 |        0 |        0 |        0 |     100% |           |
-| factories/\_\_init\_\_.py           |        3 |        0 |        0 |        0 |     100% |           |
-| factories/device\_factory.py        |       16 |        0 |        0 |        0 |     100% |           |
-| factories/endpoint\_factory.py      |        5 |        0 |        0 |        0 |     100% |           |
-| factories/generic\_factory.py       |       17 |        0 |        0 |        0 |     100% |           |
-| logger/\_\_init\_\_.py              |        2 |        0 |        0 |        0 |     100% |           |
-| logger/logger.py                    |      350 |        0 |       32 |        0 |     100% |           |
-| **TOTAL**                           | **1609** |    **0** |  **156** |    **0** | **100%** |           |
+| Name                                                 |    Stmts |     Miss |   Branch |   BrPart |    Cover |   Missing |
+|----------------------------------------------------- | -------: | -------: | -------: | -------: | -------: | --------: |
+| src/data\_logger/\_\_init\_\_.py                     |        2 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/\_\_main\_\_.py                     |        1 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/daemon.py                           |      169 |        0 |       24 |        0 |     100% |           |
+| src/data\_logger/devices/\_\_init\_\_.py             |        8 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/devices/coherent.py                 |       44 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/devices/connections/\_\_init\_\_.py |        6 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/devices/connections/base.py         |       76 |        0 |       14 |        0 |     100% |           |
+| src/data\_logger/devices/connections/ethernet.py     |       47 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/devices/connections/gpib.py         |       29 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/devices/connections/prologix.py     |       33 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/devices/connections/serial.py       |       72 |        0 |       18 |        0 |     100% |           |
+| src/data\_logger/devices/e\_plus\_e.py               |       41 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/devices/errors.py                   |        1 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/devices/fluke.py                    |      158 |        0 |       12 |        0 |     100% |           |
+| src/data\_logger/devices/ilx.py                      |       94 |        0 |        4 |        0 |     100% |           |
+| src/data\_logger/devices/keithley.py                 |      115 |        0 |        6 |        0 |     100% |           |
+| src/data\_logger/devices/keysight.py                 |      131 |        0 |        2 |        0 |     100% |           |
+| src/data\_logger/endpoints/\_\_init\_\_.py           |        3 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/endpoints/filewriter.py             |       66 |        0 |       14 |        0 |     100% |           |
+| src/data\_logger/endpoints/mqtt.py                   |      119 |        0 |       30 |        0 |     100% |           |
+| src/data\_logger/errors.py                           |        4 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/factories/\_\_init\_\_.py           |        3 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/factories/device\_factory.py        |       16 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/factories/endpoint\_factory.py      |        5 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/factories/generic\_factory.py       |       17 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/logger/\_\_init\_\_.py              |        2 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/logger/logger.py                    |      350 |        0 |       32 |        0 |     100% |           |
+| **TOTAL**                                            | **1612** |    **0** |  **156** |    **0** | **100%** |           |
 
 
 ## Setup coverage badge
