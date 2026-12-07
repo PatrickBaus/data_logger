@@ -33,12 +33,17 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
-          cache-dependency-path: pyproject.toml
-      # Installing the logger also writes _version.py from the git tag, which data_logger.py imports
+          cache-dependency-path: |
+            requirements.txt
+            pyproject.toml
+      # pylint and mypy import the modules, so they need the runtime dependencies from the hash-pinned requirements.txt.
+      # The editable install of the logger writes
+      # _version.py from the git tag. The shallow checkout has no tags, so setuptools-scm uses a development version.
       - name: Install dependencies for linting
         run: |
-          python3 -m pip install --upgrade pip
-          python3 -m pip install ".[lint]"
+          python3 -m pip install --upgrade pip  # --group needs pip 25.1
+          python3 -m pip install --require-hashes -r requirements.txt && python3 -m pip install --no-deps --no-build-isolation -e .
+          python3 -m pip install --group lint
       - name: Run pylint
         run: |
           pylint --reports n data_logger.py errors.py devices endpoints factories logger tests
