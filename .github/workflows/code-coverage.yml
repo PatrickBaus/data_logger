@@ -38,13 +38,16 @@ jobs:
         with:
           python-version: "3.15"
           cache: pip
-          cache-dependency-path: pyproject.toml
-      # Install the logger in editable mode, so the coverage is measured for the files of the checkout and not for a
-      # copy in site-packages. This also writes _version.py from the git tag.
+          cache-dependency-path: |
+            requirements.txt
+            pyproject.toml
+      # The runtime dependencies come from the hash-pinned requirements.txt. The logger is installed in editable mode,
+      # so the coverage is measured for the files of the checkout. The install writes _version.py from the git tag.
       - name: Install dependencies for testing
         run: |
-          python3 -m pip install --upgrade pip
-          python3 -m pip install --editable ".[test]"
+          python3 -m pip install --upgrade pip  # --group needs pip 25.1
+          python3 -m pip install --require-hashes -r requirements.txt && python3 -m pip install --no-deps --no-build-isolation -e .
+          python3 -m pip install --group test
       # This creates the file .coverage. The settings (branch coverage, relative paths, source) are in the
       # [tool.coverage] sections of pyproject.toml. The step fails, if the coverage is below fail_under (100 %).
       - name: Run tests with coverage

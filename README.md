@@ -37,12 +37,14 @@ git clone https://github.com/PatrickBaus/data_logger.git
 cd data_logger
 python3 -m venv env
 source env/bin/activate
-pip install .
+pip install -r requirements.txt && pip install --no-deps --no-build-isolation .
 ```
 
-This installs the logger with its dependencies as the command `data_logger`. The version of the logger is taken from
-the git tags, see [Versioning](#versioning), which `git clone` fetches by default. After updating the checkout, e.g.
-with `git pull`, run `pip install .` again to install the new version.
+This installs the logger as the command `data_logger`. The first command installs the dependencies and the build tools
+setuptools and setuptools-scm, and checks their hashes, see [Dependencies](#dependencies). The second command installs
+the logger itself with them. The version of the logger is taken from the git tags, see [Versioning](#versioning), which
+`git clone` fetches by default. After updating the checkout, e.g. with `git pull`, run the second command again to
+install the new version.
 
 Instruments using a GPIB card additionally need [linux-gpib](https://linux-gpib.sourceforge.io/) installed on the
 host. The [Prologix](https://prologix.biz/) Ethernet adapter does not need any drivers.
@@ -220,9 +222,12 @@ without `{date}` is appended to by every run. The file is only created, when the
   Values, that can never be published (for example a device without a `base_topic`), are logged and dropped.
 
 ## Development
-Install the logger with the development tools and set up the git hooks:
+Install the logger in editable mode (`-e`), so changes to the checkout take effect without installing it again, then
+the development tools, and set up the git hooks:
 ```bash
-pip install -e ".[dev]"
+pip install --upgrade pip  # --group needs pip 25.1
+pip install -r requirements.txt && pip install --no-deps --no-build-isolation -e .
+pip install --group dev
 pre-commit install
 ```
 
@@ -236,6 +241,23 @@ The tests must cover every line and branch of the code: `pytest --cov` fails bel
 Coverage" workflow of pull requests.
 
 Before committing, `pre-commit run --all-files` runs black, isort, pylint and mypy.
+
+### Dependencies
+Version ranges are declared in `pyproject.toml`. The CI installs the exact, hash-checked versions listed in
+`requirements.txt`, so it cannot pick up a package file that was not reviewed.
+
+`requirements.txt` is kept up to date automatically: the "Update requirements" workflow regenerates the file with the
+newest versions `pyproject.toml` allows and opens a pull request when something changed. It runs whenever
+`pyproject.toml` changes on the default branch (for example after a Dependabot pull request was merged), once a day
+for new releases within the existing ranges, and on demand from the Actions tab.
+
+After changing the dependencies in `pyproject.toml` yourself, regenerate the file in the same pull request with
+[uv](https://docs.astral.sh/uv/):
+
+```bash
+pip install --group lock
+scripts/update-requirements.sh
+```
 
 ## Versioning
 I use [SemVer](http://semver.org/) for versioning. For the versions available, see the

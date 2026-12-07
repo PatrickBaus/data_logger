@@ -23,16 +23,21 @@ classifiers = [
 ]
 keywords = ["data logger", "GPIB", "MQTT"]
 dynamic = ["version"]
+# The version ranges. requirements.txt pins the exact versions with their hashes, see scripts/update-requirements.sh
 dependencies = [
-    "aiofiles",
-    "aiomqtt",
-    "async-gpib",
-    "prologix-gpib-async",
-    "pydantic",
-    "pyserial-asyncio-fast>=0.16",
-    "PyYAML",
-    "simplejson",
-    "tinkerforge-async",
+    "aiofiles ~= 25.1.0",
+    "aiomqtt ~= 2.5.1",
+    "async-gpib ~= 3.2.0",
+    # Imported directly for the reason codes of a rejected connection
+    "paho-mqtt ~= 2.2.0",
+    "prologix-gpib-async ~= 1.7.0",
+    "pydantic ~= 2.14.4",
+    # Imported directly to find the serial ports
+    "pyserial ~= 3.5",
+    "pyserial-asyncio-fast ~= 0.16",
+    "PyYAML ~= 6.0.4",
+    "simplejson ~= 4.3.0",
+    "tinkerforge-async ~= 3.0.0",
 ]
 
 # `pip install .` installs the logger as the command `data_logger`
@@ -43,22 +48,6 @@ data_logger = "data_logger:main"
 "Homepage" = "https://github.com/PatrickBaus/data_logger"
 "Bug Tracker" = "https://github.com/PatrickBaus/data_logger/issues"
 "Download" = "https://github.com/PatrickBaus/data_logger/releases"
-
-[project.optional-dependencies]
-# Needed to run the test suite. pytest-cov measures the coverage, see the [tool.coverage] sections below.
-test = [
-    "pytest", "pytest-cov",
-]
-# Linters and type checkers. pylint also checks tests/, so it needs their dependencies.
-lint = [
-    "data_logger[test]",
-    "black", "isort", "mypy", "pre-commit", "pylint", "setuptools",
-    "types-aiofiles", "types-pyserial", "types-PyYAML", "types-simplejson",
-]
-# Everything needed for development
-dev = [
-    "data_logger[test,lint]",
-]
 
 # The logger is an application, not a library. These are the modules and packages of the flat layout. They are listed
 # explicitly, because the automatic discovery refuses a flat layout with several top-level packages.
@@ -142,7 +131,45 @@ markers = [
 
 [build-system]
 requires = [
-    "setuptools>=84.2.1",
+    "setuptools~=84.2.1",
     "setuptools-scm~=10.3.4",  # for version_file
 ]
 build-backend = "setuptools.build_meta"
+
+[dependency-groups]
+# Needed to run the test suite. pytest-cov measures the coverage, see the [tool.coverage] sections above.
+test = [
+    "pytest~=9.2.0",
+    "pytest-cov~=7.1.0",
+]
+# Linters and type checkers. pylint also checks tests/, so it needs their dependencies.
+lint = [
+    "black~=26.10.1",
+    "isort~=9.0.2",
+    "mypy~=2.4.1",
+    "pre-commit~=4.7.0",
+    "pylint~=4.1.5",
+    "setuptools~=84.2.1",
+    "types-aiofiles~=25.1.0",
+    "types-pyserial~=3.5.0",
+    "types-PyYAML~=6.0.12",
+    "types-simplejson~=4.3.0",
+    {include-group = "test"},
+]
+# Regenerates the hash-pinned requirements.txt, see scripts/update-requirements.sh
+lock = [
+    "uv~=0.13.13",
+]
+# Writes _version.py from the git tag when the logger is installed, see [tool.setuptools_scm]. It is part of the
+# hash-pinned requirements.txt, so `pip install --no-deps --no-build-isolation -e .` builds the logger with it.
+version = [
+    "setuptools~=84.2.1",
+    "setuptools-scm~=10.3.4",
+]
+# Everything needed for development
+dev = [
+    {include-group = "lint"},
+    {include-group = "lock"},
+    {include-group = "test"},
+    {include-group = "version"},
+]
