@@ -38,7 +38,12 @@ cd data_logger
 python3 -m venv env
 source env/bin/activate
 pip install -r requirements.txt
+pip install setuptools-scm
+python3 -m setuptools_scm --force-write-version-files
 ```
+
+The last two lines write the version of the logger to `_version.py`, see [Versioning](#versioning). The clone must
+include the git tags, which `git clone` fetches by default.
 
 Instruments using a GPIB card additionally need [linux-gpib](https://linux-gpib.sourceforge.io/) installed on the
 host. The [Prologix](https://prologix.biz/) Ethernet adapter does not need any drivers.
@@ -232,6 +237,16 @@ The tests must cover every line and branch of the code: `pytest --cov` fails bel
 Coverage" workflow of pull requests.
 
 Before committing, `pre-commit run --all-files` runs black, isort, pylint and mypy.
+
+## Versioning
+I use [SemVer](http://semver.org/) for versioning. For the versions available, see the
+[tags on this repository](https://github.com/PatrickBaus/data_logger/tags).
+
+The version is not stored in the source code. It is taken from the git tag by
+[setuptools-scm](https://setuptools-scm.readthedocs.io/). To release a new version, push a new tag, e.g. `0.12.0`.
+Commits after a tag get a development version like `0.12.1.dev3`. The version is written to `_version.py`, which is
+not tracked by git, by `python3 -m setuptools_scm --force-write-version-files` or when the logger is installed with
+`pip install .`.
 
 ## License
 This project is licensed under the GPL v3 license - see the [LICENSE](LICENSE) file for details.

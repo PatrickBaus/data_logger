@@ -40,7 +40,7 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
       # Install the logger in editable mode, so the coverage is measured for the files of the checkout and not for a
-      # copy in site-packages.
+      # copy in site-packages. This also writes _version.py from the git tag.
       - name: Install dependencies for testing
         run: |
           python3 -m pip install --upgrade pip
