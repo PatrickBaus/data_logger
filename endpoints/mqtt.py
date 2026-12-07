@@ -10,10 +10,13 @@ import itertools
 import logging
 import re
 from types import TracebackType
-from typing import Any
+from typing import cast
 
 import aiomqtt
 import simplejson as json
+from paho.mqtt.client import convert_connack_rc_to_reason_code, error_string
+from paho.mqtt.enums import ConnackCode
+from paho.mqtt.reasoncodes import ReasonCode
 from pydantic import BaseModel, field_validator
 
 from logger.logger import DataEvent
@@ -162,7 +165,7 @@ class MqttWriter:
             reconnect_interval - (asyncio.get_running_loop().time() - last_reconnect_attempt),
         )
 
-    async def _consumer(self, reconnect_interval: int = 5) -> None:  # pylint: disable=too-many-branches
+    async def _consumer(self, reconnect_interval: int = 5) -> None:  # pylint: disable=too-many-branches,too-many-locals
         """
         Pushes the data from the input queue to the MQTT broker. It will make sure,
         that no data is lost if the MQTT broker disconnects.
@@ -172,26 +175,23 @@ class MqttWriter:
         reconnect_interval: int, default=5
             The time in seconds to wait between connection attempts.
         """
-        error_code: Any = 0  # 0 = success, otherwise an errno or an MQTT reason code
         item: tuple[datetime.datetime, tuple[DataEvent, ...]] | None = None
         last_reconnect_attempt = asyncio.get_running_loop().time() - reconnect_interval
-        for host in itertools.cycle(self.__mqtt_params.hosts):  # pragma: no branch  # An endless loop
+        for hostname, port in itertools.cycle(self.__mqtt_params.hosts):  # pragma: no branch  # An endless loop
             # Wait for at least reconnect_interval before connecting again
             timeout = self._calculate_timeout(last_reconnect_attempt, reconnect_interval)
-            if timeout > 0:
+            if round(timeout) > 0:  # Do not print '0 s' as this is confusing, Waiting for less than a second is OK.
                 self.__logger.info("Delaying reconnect by %.0f s.", timeout)
             await asyncio.sleep(timeout)
             last_reconnect_attempt = asyncio.get_running_loop().time()
             try:
-                self.__logger.info(
-                    "Connecting worker to MQTT broker (%s:%i).",
-                    *host,
-                )
+                self.__logger.info("Connecting worker to MQTT broker at '%s:%i'.", hostname, port)
                 async with aiomqtt.Client(
-                    hostname=host[0],
-                    port=host[1],
+                    hostname=hostname,
+                    port=port,
                     **self.__mqtt_params.model_dump(exclude={"hosts"}),
                 ) as mqtt_client:
+                    self.__logger.info("Successfully connected worker to MQTT broker at '%s:%i'.", hostname, port)
                     while "queue not done":
                         if item is None:
                             # only get new data if we have pushed everything to the broker
@@ -201,36 +201,64 @@ class MqttWriter:
                             await mqtt_client.publish(topic, payload=payload, qos=2)
                         item = None  # Get a new event to publish
                         self.__write_queue.task_done()
-                        error_code = 0  # 0 = success
-            except aiomqtt.MqttCodeError as exc:
-                # Only log an error once
-                if error_code != exc.rc:
-                    error_code = exc.rc
-                    self.__logger.error("MQTT error: %s. Retrying.", exc)
-            except ConnectionRefusedError:
-                self.__logger.error(
-                    "Connection refused by MQTT server (%s:%i). Retrying.",
-                    *host,
+            except aiomqtt.exceptions.MqttConnectError as exc:
+                # The broker answered, but rejected the connection. paho-mqtt reports the reason as a ReasonCode for all
+                # versions of the MQTT protocol, aiomqtt accepts the return code of an MQTT 3.1.1 CONNACK (int) as well.
+                reason = (
+                    exc.rc
+                    if isinstance(exc.rc, ReasonCode)
+                    else convert_connack_rc_to_reason_code(cast(ConnackCode, exc.rc))  # Any unknown int is accepted
                 )
-            except aiomqtt.MqttError as exc:
-                # Some errno values are negative, like -3 (EAI_AGAIN) for a failed name resolution
-                error = re.search(r"\[Errno (-?\d+)]", str(exc))
-                if error is not None:
-                    error_code = int(error.group(1))
-                    if error_code == 111:
-                        self.__logger.error(
-                            "Connection refused by MQTT server (%s:%i). Retrying.",
-                            *host,
-                        )
-                    elif error_code == -3:
-                        self.__logger.error(
-                            "Temporary failure in name resolution of MQTT server (%s:%i). Retrying.",
-                            *host,
-                        )
-                    else:
-                        self.__logger.exception("MQTT Connection error. Retrying.")
+                # This is most likely an error of the configuration, so tell the user where to look. Do not log the
+                # credentials.
+                is_login_error = reason.getName() in ("Bad user name or password", "Not authorized")
+                self.__logger.error(
+                    "MQTT server (%s:%i) rejected the connection: %s (code %i).%s Retrying.",
+                    hostname,
+                    port,
+                    reason.getName(),
+                    exc.rc.value if isinstance(exc.rc, ReasonCode) else exc.rc,
+                    " Check the username and password of the MQTT endpoint." if is_login_error else "",
+                )
+            except aiomqtt.MqttCodeError as exc:
+                # A call of the client failed, which is client.publish() here. paho-mqtt reports an MQTTErrorCode (int),
+                # e.g. 4 (MQTT_ERR_NO_CONN), if the connection is gone when publishing. aiomqtt accepts a ReasonCode or
+                # None as well.
+                code = exc.rc
+                if isinstance(code, ReasonCode):
+                    error = f"{code.getName()} (code {code.value})"
+                elif code is None:
+                    error = "Unknown error"
                 else:
-                    self.__logger.error("MQTT Connection error. Retrying.")
+                    error = f"{error_string(code).rstrip('.')} (code {int(code)})"
+                self.__logger.error("MQTT server (%s:%i) error: %s. Reconnecting.", hostname, port, error)
+            except aiomqtt.MqttError as exc:
+                # aiomqtt converts the OSError raised when opening the socket to an MqttError (raise ... from None),
+                # which only has the message of the OSError. The OSError itself is still available as its context.
+                if isinstance(exc.__context__, ConnectionRefusedError):
+                    self.__logger.warning(
+                        "Connection refused by MQTT server (%s:%i). Retrying.",
+                        hostname,
+                        port,
+                    )
+                elif str(exc) == "Operation timed out":
+                    # Raised by aiomqtt if the broker does not answer in time, e.g. when connecting or publishing
+                    self.__logger.warning(
+                        "Connection to MQTT server (%s:%i) timed out. Retrying.",
+                        hostname,
+                        port,
+                    )
+                elif isinstance(exc.__context__, OSError):
+                    # Any other error of the socket, e.g. the hostname cannot be resolved or there is no route to the
+                    # host. This must be tested after the timeout, because its context is a TimeoutError (an OSError).
+                    self.__logger.warning(
+                        "Connection to MQTT server (%s:%i) failed: %s. Retrying.",
+                        hostname,
+                        port,
+                        exc,
+                    )
+                else:
+                    self.__logger.exception("Connection error. Retrying.")
             except Exception:  # pylint: disable=broad-except
                 # Catch all exceptions, log them, then try to restart the worker.
                 self.__logger.exception("Error while publishing data to MQTT broker. Reconnecting.")
