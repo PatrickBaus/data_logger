@@ -4,7 +4,6 @@
 
 | Name                                |    Stmts |     Miss |   Branch |   BrPart |    Cover |   Missing |
 |------------------------------------ | -------: | -------: | -------: | -------: | -------: | --------: |
-| \_version.py                        |        1 |        0 |        0 |        0 |     100% |           |
 | data\_logger.py                     |      169 |        0 |       24 |        0 |     100% |           |
 | devices/\_\_init\_\_.py             |        8 |        0 |        0 |        0 |     100% |           |
 | devices/coherent.py                 |       44 |        0 |        0 |        0 |     100% |           |
@@ -30,7 +29,7 @@
 | factories/generic\_factory.py       |       17 |        0 |        0 |        0 |     100% |           |
 | logger/\_\_init\_\_.py              |        2 |        0 |        0 |        0 |     100% |           |
 | logger/logger.py                    |      350 |        0 |       32 |        0 |     100% |           |
-| **TOTAL**                           | **1610** |    **0** |  **156** |    **0** | **100%** |           |
+| **TOTAL**                           | **1609** |    **0** |  **156** |    **0** | **100%** |           |
 
 
 ## Setup coverage badge
