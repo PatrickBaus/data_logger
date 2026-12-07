@@ -53,6 +53,10 @@ LOG_LEVEL = logging.INFO
 # The name of the error log. "{date}" is replaced by the start time, like in the name of the data file.
 DEFAULT_ERROR_LOG = "errors_{date}.log"
 ERROR_LOG_FMT = "%(asctime)s %(name)-12s %(levelname)-8s %(message)s"
+# The console shows the time, the level and the message, like database_logger. The name of the logger is left out, it
+# only clutters the readings, that are logged every interval.
+CONSOLE_LOG_FMT = "%(asctime)s.%(msecs)03d %(levelname)-8s %(message)s"
+CONSOLE_DATE_FMT = "%Y-%m-%d %H:%M:%S"
 
 
 class Sensor(Protocol):
@@ -311,7 +315,7 @@ def setup_logging() -> None:
     # Report all mistakes managing asynchronous resources.
     warnings.simplefilter("always", ResourceWarning)
     # Enable logs from the ip connection. Set to debug for even more info
-    logging.basicConfig(level=LOG_LEVEL)
+    logging.basicConfig(format=CONSOLE_LOG_FMT, datefmt=CONSOLE_DATE_FMT, level=LOG_LEVEL)
 
 
 def setup_error_log(filename: str) -> logging.FileHandler:
