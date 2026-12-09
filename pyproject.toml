@@ -30,7 +30,7 @@ dependencies = [
     "async-gpib ~= 3.2.0",
     # Imported directly for the reason codes of a rejected connection
     "paho-mqtt ~= 2.2.0",
-    "prologix-gpib-async ~= 1.7.0",
+    "prologix-gpib-async ~= 1.8.1",
     "pydantic ~= 2.14.4",
     # Imported directly to find the serial ports
     "pyserial ~= 3.5",

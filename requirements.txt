@@ -32,9 +32,9 @@ paho-mqtt==2.2.0 \
     # via
     #   data-logger (pyproject.toml)
     #   aiomqtt
-prologix-gpib-async==1.7.0 \
-    --hash=sha256:5d693eb01c606b80cd470356628684b5785d04c37872f6fcd68662dfef6dcd87 \
-    --hash=sha256:d2355b61ea395d78cce91df054d3732d7534088619fd7fa813cc882e9955612f
+prologix-gpib-async==1.8.1 \
+    --hash=sha256:1d7f900ed03a883b047ac774c5e8a13fbd9f6f7e6b3d543b7ef8e0cd44a1418a \
+    --hash=sha256:54a94cc9caad49efc6dcb34ac7964f4f0adfb98d1d18ab7d79ad9129aeb52e4f
     # via data-logger (pyproject.toml)
 pydantic==2.14.4 \
     --hash=sha256:653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc \
