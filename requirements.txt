@@ -418,9 +418,9 @@ simplejson==4.3.0 \
     --hash=sha256:f9e38405339f79a70212495b9c080c19a2065ec38fa55840ebef99a5ee3988f1 \
     --hash=sha256:ffe34ab51a0d37e6d1c661a5672df00d2d5e18804e38eac07abffb83fa5ec3d7
     # via data-logger (pyproject.toml)
-tinkerforge-async==3.1.2 \
-    --hash=sha256:5189421ebec8085d290258200c1eac2dab11db7bce1ec751edce168c636c3910 \
-    --hash=sha256:7f62db1517ae51780562fcb2024ec9cce37a8cfba9e4a4ae09d2030db2eed1ca
+tinkerforge-async==3.2.1 \
+    --hash=sha256:695bc0124fba8b047582c35fcb446509b05641a7e6245b8001ff503c12766d50 \
+    --hash=sha256:deffacbe4cb5300c8cf23b58b7825de90fbc0e21054f7145290ed8bb03d8d5bd
     # via data-logger (pyproject.toml)
 typing-extensions==4.16.0 \
     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
