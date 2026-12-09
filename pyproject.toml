@@ -37,7 +37,7 @@ dependencies = [
     "pyserial-asyncio-fast ~= 0.16",
     "PyYAML ~= 6.0.4",
     "simplejson ~= 4.3.0",
-    "tinkerforge-async ~= 3.1.0",
+    "tinkerforge-async ~= 3.2.1",
 ]
 
 # `pip install .` installs the logger as the command `data_logger`
