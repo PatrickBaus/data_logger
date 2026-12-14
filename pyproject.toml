@@ -159,7 +159,7 @@ lint = [
 ]
 # Regenerates the hash-pinned requirements.txt, see scripts/update-requirements.sh
 lock = [
-    "uv~=0.13.13",
+    "uv~=0.13.14",
 ]
 # Writes _version.py from the git tag when the logger is installed, see [tool.setuptools_scm]. It is part of the
 # hash-pinned requirements.txt, so `pip install --no-deps --no-build-isolation -e .` builds the logger with it.
