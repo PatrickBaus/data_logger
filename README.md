@@ -13,6 +13,30 @@ connections are re-established automatically and errors are additionally written
 
 The logger requires Python 3.12 or newer.
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+- [Supported Instruments](#supported-instruments)
+- [Setup](#setup)
+- [Usage](#usage)
+- [Configuration](#configuration)
+  - [Endpoints](#endpoints)
+  - [Devices](#devices)
+  - [Post-read commands](#post-read-commands)
+- [Examples](#examples)
+  - [A DMM logging to a file](#a-dmm-logging-to-a-file)
+  - [Scanning 10 channels with a Keithley 2002](#scanning-10-channels-with-a-keithley-2002)
+  - [Serial instruments found by their USB adapter](#serial-instruments-found-by-their-usb-adapter)
+  - [Room monitoring over MQTT](#room-monitoring-over-mqtt)
+- [Output](#output)
+- [Behaviour on errors](#behaviour-on-errors)
+- [Development](#development)
+  - [Dependencies](#dependencies)
+- [Versioning](#versioning)
+- [License](#license)
+
+<!-- END doctoc -->
+
 ## Supported Instruments
 |Instrument|`driver`|Interface|Connection parameters|
 |--|--|--|--|
