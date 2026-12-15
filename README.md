@@ -13,6 +13,24 @@ connections are re-established automatically and errors are additionally written
 
 The logger requires Python 3.12 or newer.
 
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+
+## Contents
+
+- [Supported Instruments](#supported-instruments)
+- [Setup](#setup)
+- [Usage](#usage)
+- [Configuration](#configuration)
+- [Examples](#examples)
+- [Output](#output)
+- [Behaviour on errors](#behaviour-on-errors)
+- [Development](#development)
+- [Versioning](#versioning)
+- [License](#license)
+
+<!-- END doctoc -->
+
 ## Supported Instruments
 |Instrument|`driver`|Interface|Connection parameters|
 |--|--|--|--|
