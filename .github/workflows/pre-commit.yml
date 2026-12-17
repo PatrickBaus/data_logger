@@ -23,6 +23,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Set up python
+        id: setup-python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.15"
@@ -30,19 +31,27 @@ jobs:
           cache-dependency-path: |
             requirements.txt
             pyproject.toml
+      # Restoring the environment saves reinstalling the dependencies on every run. The venv links to the
+      # interpreter, so the key contains the full Python version.
+      - name: Cache the virtual environment
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/venv
+          key: venv-${{ runner.os }}-py${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('requirements.txt', 'pyproject.toml') }}
       # pylint and mypy import the modules, so they need the runtime dependencies from the hash-pinned requirements.txt.
       # The editable install of the logger writes
       # _version.py from the git tag. The shallow checkout has no tags, so setuptools-scm uses a development version.
       - name: Install dependencies for linting
         run: |
-          python3 -m pip install --upgrade pip  # --group needs pip 25.1
-          python3 -m pip install --require-hashes -r requirements.txt && python3 -m pip install --no-deps --no-build-isolation -e .
-          python3 -m pip install --group lint
+          python3 -m venv ~/venv
+          ~/venv/bin/python -m pip install --require-hashes -r requirements.txt && ~/venv/bin/python -m pip install --no-deps --no-build-isolation -e .
+          ~/venv/bin/python -m pip install --group lint
+          echo "$HOME/venv/bin" >> "$GITHUB_PATH"
       - name: Cache the pre-commit environments
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/pre-commit
-          key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
+          key: pre-commit-${{ runner.os }}-py${{ steps.setup-python.outputs.python-version }}-${{ hashFiles('.pre-commit-config.yaml') }}
       - name: Run pre-commit
         run: |
           pre-commit run --all-files --show-diff-on-failure --color=always
