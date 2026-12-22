@@ -8,6 +8,7 @@ from data_logger.logger import (
     EE07Logger,
     Fluke1524Logger,
     Fluke1590Logger,
+    GenericI2cUsbLogger,
     Keithley26xxBLogger,
     Keithley2002Logger,
     Keithley2002ScannerLogger,
@@ -32,4 +33,5 @@ device_factory.register(cls=Keithley26xxBLogger)
 device_factory.register(cls=EE07Logger)
 device_factory.register(cls=Fluke1524Logger)
 device_factory.register(cls=Fluke1590Logger)
+device_factory.register(cls=GenericI2cUsbLogger)
 device_factory.register(cls=LDT5948Logger)
