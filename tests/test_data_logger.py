@@ -17,6 +17,7 @@ import pytest
 import data_logger
 from data_logger import daemon as daemon_module
 from data_logger.daemon import DataGenerator, LoggingDaemon
+from data_logger.factories import device_factory
 
 from .fakes import FakeSensor, raises, returns
 
@@ -278,6 +279,40 @@ def test_main_writes_errors_to_the_configured_log(
 
     (log,) = (tmp_path / "logs").glob("run_*.log") if configured else tmp_path.glob("errors_*.log")
     assert "logged during the run" in log.read_text(encoding="utf-8")
+
+
+@pytest.mark.usefixtures("root_handlers")
+@pytest.mark.parametrize("endpoints", ["", "endpoints:\n", "endpoints: {}\n"], ids=["missing", "empty", "empty dict"])
+def test_main_without_endpoints_logs_to_the_console(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, endpoints: str, caplog: pytest.LogCaptureFixture
+) -> None:
+    """An empty endpoints section used to crash the logger."""
+    caplog.set_level(logging.INFO)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "config.yml").write_text(endpoints + "devices: [{driver: fake}]\n", encoding="utf-8")
+    sensor = FakeSensor([returns(Decimal("1.5"), Decimal("2.5")), raises(asyncio.CancelledError())])
+    monkeypatch.setattr(device_factory, "get", lambda **_kwargs: sensor)
+
+    daemon_module.main(["-c", "config.yml"])
+
+    assert "No endpoints configured. The data is only logged to the console." in caplog.messages
+    assert "1.5,2.5" in caplog.messages
+
+
+@pytest.mark.usefixtures("root_handlers")
+def test_main_with_endpoints_does_not_warn(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog: pytest.LogCaptureFixture
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    config = "endpoints:\n    file: {filename: log.csv, descriptor: Test}\ndevices: [{driver: fake}]\n"
+    (tmp_path / "config.yml").write_text(config, encoding="utf-8")
+    sensor = FakeSensor([returns(Decimal("1.5")), raises(asyncio.CancelledError())])
+    monkeypatch.setattr(device_factory, "get", lambda **_kwargs: sensor)
+
+    daemon_module.main(["-c", "config.yml"])
+
+    assert "No endpoints configured" not in caplog.text
+    assert (tmp_path / "log.csv").read_text(encoding="utf-8").endswith(",1.5\n")
 
 
 def test_disconnect_errors_are_logged(caplog: pytest.LogCaptureFixture) -> None:

@@ -93,7 +93,8 @@ devices:
 ```
 
 ### Endpoints
-There are two endpoints. Each can be used at most once.
+There are two endpoints. Each can be used at most once. Without any endpoints, the readings are only logged to the
+console.
 
 `file` appends the data to a CSV file. `{date}` in the file name is replaced by the start time of the logger. Missing
 directories are created.
