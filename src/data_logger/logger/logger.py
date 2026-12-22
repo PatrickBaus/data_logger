@@ -40,6 +40,7 @@ from data_logger.devices import (
     EthernetConnection,
     Fluke1524,
     Fluke1590,
+    GenericI2C,
     GpibConnection,
     Hp3458A,
     Keithley26xxB,
@@ -851,6 +852,62 @@ class EE07Logger(LoggingDevice[EE07]):
 
     async def get_log_header(self) -> str:
         return f"{await self.device.get_id()}"
+
+
+class GenericI2cUsbLogger(LoggingDevice[GenericI2C]):
+    @classmethod
+    def driver(cls) -> str:
+        """
+        Returns
+        -------
+        str
+            The driver that identifies it to the factory
+        """
+        return "generic usb i2c"
+
+    def __init__(  # pylint: disable=too-many-arguments
+        self,
+        timeout: float,
+        baudrate: int,
+        *args: Any,
+        tty: str | None = None,
+        vid: int | None = None,
+        pid: int | None = None,
+        serial_number: str | None = None,
+        **kwargs: Any,
+    ) -> None:
+        connection = _serial_connection(timeout, baudrate, tty=tty, vid=vid, pid=pid, serial_number=serial_number)
+        device = GenericI2C(connection)
+        super().__init__(device, *args, **kwargs)
+
+    async def read(self) -> tuple[DataEvent, DataEvent, DataEvent]:
+        await super().read()
+        pressure, temperature, humidity = await asyncio.gather(
+            self.device.read_sensor(1), self.device.read_sensor(2), self.device.read_sensor(3)
+        )
+        return (
+            DataEvent(
+                sender=self.uuid,
+                sid=0,
+                topic=self.base_topic + "/pressure",
+                value=to_decimal(pressure),
+                unit="Pa",
+            ),
+            DataEvent(
+                sender=self.uuid,
+                sid=1,
+                topic=self.base_topic + "/temperature",
+                value=to_decimal(temperature),
+                unit="°C",
+            ),
+            DataEvent(
+                sender=self.uuid,
+                sid=2,
+                topic=self.base_topic + "/humidity",
+                value=to_decimal(humidity),
+                unit="%rH",
+            ),
+        )
 
 
 class WavemasterLogger(LoggingDevice[Wavemaster]):  # pylint: disable=abstract-method  # Not configurable yet

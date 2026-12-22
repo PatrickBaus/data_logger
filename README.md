@@ -43,6 +43,7 @@ The logger requires Python 3.12 or newer.
 |Fluke 1524 thermometer|`fluke1524`|Serial/USB|`tty` or `vid`/`pid`/`serial_number`, `baudrate`, `timeout`|
 |Fluke 1590 Super-Thermometer|`fluke1590`|GPIB (Prologix Ethernet)|`host`, `port`, `pad`, `timeout`|
 |E+E EE07 humidity probe|`ee07`|Serial/USB|`tty` or `vid`/`pid`/`serial_number`, `baudrate`, `timeout`|
+|Generic I²C pressure, temperature and humidity sensor (USB)|`generic usb i2c`|Serial/USB|`tty` or `vid`/`pid`/`serial_number`, `baudrate`, `timeout`|
 |ILX Lightwave LDT-5948|`ldt5948`|Serial/USB|`tty` or `vid`/`pid`/`serial_number`, `baudrate`, `timeout`|
 |Tinkerforge Humidity Bricklet 2.0|`tinkerforge`|Ethernet (Brick Daemon)|`host`, `uid`|
 

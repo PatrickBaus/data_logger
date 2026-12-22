@@ -15,11 +15,13 @@ from tinkerforge_async import base58decode
 import data_logger.logger.logger as logger_module
 from data_logger.devices import Wavemaster
 from data_logger.errors import ConfigurationError
+from data_logger.factories.device_factory import device_factory
 from data_logger.logger.logger import (
     DataEvent,
     EE07Logger,
     Fluke1524Logger,
     Fluke1590Logger,
+    GenericI2cUsbLogger,
     Keithley26xxBLogger,
     Keithley2002Logger,
     Keithley2002ScannerLogger,
@@ -308,6 +310,23 @@ def test_fluke1524_logger(connections: _Connections) -> None:
     assert _values(events) == [
         (0, "fluke/temperature/channel1", Decimal("28.046"), "°C"),
         (1, "fluke/temperature/channel2", Decimal("32.102"), "°C"),
+    ]
+
+
+def test_generic_i2c_usb_logger(connections: _Connections) -> None:
+    connections.replies.update(
+        {"*IDN?": "Generic,I2C", "READ? 1": "101325.2", "READ? 2": "23.39", "READ? 3": "41.23"},
+    )
+    device = device_factory.get(
+        "generic usb i2c", timeout=0.5, baudrate=115200, tty="/dev/ttyACM0", uuid=UUID_A, base_topic="i2c"
+    )
+    assert isinstance(device, GenericI2cUsbLogger)
+    _, events = _run(device)
+    assert connections.created == [("serial", {"tty": "/dev/ttyACM0", "timeout": 0.5, "baudrate": 115200})]
+    assert _values(events) == [
+        (0, "i2c/pressure", Decimal("101325.2"), "Pa"),
+        (1, "i2c/temperature", Decimal("23.39"), "°C"),
+        (2, "i2c/humidity", Decimal("41.23"), "%rH"),
     ]
 
 

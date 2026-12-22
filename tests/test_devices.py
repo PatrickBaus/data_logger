@@ -15,6 +15,7 @@ from data_logger.devices import (
     LDT5948,
     Fluke1524,
     Fluke1590,
+    GenericI2C,
     Hp3458A,
     Keithley26xxB,
     Keithley2002,
@@ -155,7 +156,13 @@ def test_binary_query_returns_bytes(
 
 @pytest.mark.parametrize(
     "driver, read_terminator, write_terminator",
-    [(LDT5948, b"\r\n", b"\r\n"), (Fluke1524, b"\r", b"\r\n"), (EE07, b"\n", b"\n"), (Fluke1590, b"\n", b"\n")],
+    [
+        (LDT5948, b"\r\n", b"\r\n"),
+        (Fluke1524, b"\r", b"\r\n"),
+        (EE07, b"\n", b"\n"),
+        (GenericI2C, b"\n", b"\n"),
+        (Fluke1590, b"\n", b"\n"),
+    ],
 )
 def test_drivers_configure_their_terminators(
     driver: Callable[[Connection], object], read_terminator: bytes, write_terminator: bytes

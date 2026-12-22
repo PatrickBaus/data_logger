@@ -1,4 +1,4 @@
-"""Tests of the ILX LDT-5948, E+E EE07 and Coherent WaveMaster drivers."""
+"""Tests of the ILX LDT-5948, E+E EE07, generic I²C and Coherent WaveMaster drivers."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-from data_logger.devices import EE07, LDT5948, Wavemaster
+from data_logger.devices import EE07, LDT5948, GenericI2C, Wavemaster
 from data_logger.devices.ilx import LdtMode
 
 from .fakes import FakeConnection
@@ -95,9 +95,9 @@ def test_ldt5948_get_mode_and_read() -> None:
     assert asyncio.run(test()) == (LdtMode.T, "T")
 
 
-# E+E EE07 and Coherent WaveMaster: both flush all pending replies on connect
-@pytest.mark.parametrize("driver", [EE07, Wavemaster])
-def test_connect_flushes_all_pending_replies(driver: type[EE07 | Wavemaster]) -> None:
+# E+E EE07, generic I²C and Coherent WaveMaster: all flush all pending replies on connect
+@pytest.mark.parametrize("driver", [EE07, GenericI2C, Wavemaster])
+def test_connect_flushes_all_pending_replies(driver: type[EE07 | GenericI2C | Wavemaster]) -> None:
     conn = FakeConnection({"": ["stale 1", "stale 2", TimeoutError()]}, connected=False)
     device = driver(conn)
 
@@ -124,6 +124,21 @@ def test_ee07_read_sensor(method: str, cmd: str, reply: str, expected: Decimal |
 
 def test_ee07_id() -> None:
     assert asyncio.run(EE07(FakeConnection({"*IDN?": "E+E Elektronik,EE07"})).get_id()) == "E+E Elektronik,EE07"
+
+
+@pytest.mark.parametrize("sensor_id, cmd", [(1, "READ? 1"), (12, "READ? 12")])
+@pytest.mark.parametrize("reply, expected", [("45.23", Decimal("45.23")), ("garbage", None)])
+def test_generic_i2c_read_sensor(sensor_id: int, cmd: str, reply: str, expected: Decimal | None) -> None:
+    coro = GenericI2C(FakeConnection({cmd: reply})).read_sensor(sensor_id)
+    if expected is None:
+        with pytest.raises(ValueError, match="garbage"):
+            asyncio.run(coro)
+    else:
+        assert asyncio.run(coro) == expected
+
+
+def test_generic_i2c_id() -> None:
+    assert asyncio.run(GenericI2C(FakeConnection({"*IDN?": "Generic,I2C"})).get_id()) == "Generic,I2C"
 
 
 @pytest.mark.parametrize("reply, expected", [("12345.6,1550.1234", Decimal("1550.1234")), ("12345.6,x", None)])
