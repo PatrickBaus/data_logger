@@ -365,8 +365,13 @@ def main(argv: Sequence[str] | None = None) -> None:
 
         devices = [device_factory.get(**device_config) for device_config in measurement_config.get("devices", [])]
 
+        # An empty "endpoints:" section is None, for example if all endpoints are commented out
+        endpoints = measurement_config.get("endpoints") or {}
+        if not endpoints:
+            logging.getLogger(__name__).warning("No endpoints configured. The data is only logged to the console.")
+
         logging_daemon = LoggingDaemon(
-            endpoints=measurement_config.get("endpoints", {}),
+            endpoints=endpoints,
             logging_devices=devices,
             time_interval=measurement_config.get("time_interval", 0),
             reconnect_interval=measurement_config.get("reconnect_interval", DEFAULT_RECONNECT_INTERVAL),
