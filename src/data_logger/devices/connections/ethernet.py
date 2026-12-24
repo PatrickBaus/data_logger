@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from collections.abc import Coroutine
 from typing import Any
 
 from data_logger.devices.connections.base import Connection
@@ -90,7 +91,7 @@ class EthernetConnection(Connection):
         assert self.__reader is not None
         return await self.__read(self.__reader.readexactly(length), timeout)
 
-    async def __read(self, coro: Any, timeout: float) -> bytes:
+    async def __read(self, coro: Coroutine[Any, Any, bytes], timeout: float) -> bytes:
         try:
             return await asyncio.wait_for(coro, timeout=timeout)
         except asyncio.IncompleteReadError as exc:
