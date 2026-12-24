@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+from collections.abc import Coroutine
 from typing import Any
 
 import serial.tools.list_ports
@@ -126,7 +127,7 @@ class SerialConnection(Connection):
         self.__reader, self.__writer = await asyncio.wait_for(
             serial_asyncio_fast.open_serial_connection(url=self.__tty, **self.__kwargs), timeout=self.timeout
         )
-        self.__writer.transport.serial.reset_input_buffer()  # type: ignore[union-attr]
+        self.__writer.transport.serial.reset_input_buffer()  # type: ignore[attr-defined]
         self.__logger.info("Serial connection established to %s", self)
 
     async def _disconnect(self) -> None:
@@ -155,7 +156,7 @@ class SerialConnection(Connection):
         assert self.__reader is not None
         return await self.__read(self.__reader.readexactly(length), timeout)
 
-    async def __read(self, coro: Any, timeout: float) -> bytes:
+    async def __read(self, coro: Coroutine[Any, Any, bytes], timeout: float) -> bytes:
         try:
             return await asyncio.wait_for(coro, timeout=timeout)
         except asyncio.IncompleteReadError as exc:
