@@ -11,10 +11,10 @@
 | src/data\_logger/devices/coherent.py                 |       44 |        0 |        0 |        0 |     100% |           |
 | src/data\_logger/devices/connections/\_\_init\_\_.py |        6 |        0 |        0 |        0 |     100% |           |
 | src/data\_logger/devices/connections/base.py         |       76 |        0 |       14 |        0 |     100% |           |
-| src/data\_logger/devices/connections/ethernet.py     |       47 |        0 |        0 |        0 |     100% |           |
+| src/data\_logger/devices/connections/ethernet.py     |       48 |        0 |        0 |        0 |     100% |           |
 | src/data\_logger/devices/connections/gpib.py         |       29 |        0 |        0 |        0 |     100% |           |
 | src/data\_logger/devices/connections/prologix.py     |       33 |        0 |        0 |        0 |     100% |           |
-| src/data\_logger/devices/connections/serial.py       |       72 |        0 |       18 |        0 |     100% |           |
+| src/data\_logger/devices/connections/serial.py       |       73 |        0 |       18 |        0 |     100% |           |
 | src/data\_logger/devices/e\_plus\_e.py               |       41 |        0 |        0 |        0 |     100% |           |
 | src/data\_logger/devices/errors.py                   |        1 |        0 |        0 |        0 |     100% |           |
 | src/data\_logger/devices/fluke.py                    |      158 |        0 |       12 |        0 |     100% |           |
@@ -32,7 +32,7 @@
 | src/data\_logger/factories/generic\_factory.py       |       17 |        0 |        0 |        0 |     100% |           |
 | src/data\_logger/logger/\_\_init\_\_.py              |        2 |        0 |        0 |        0 |     100% |           |
 | src/data\_logger/logger/logger.py                    |      362 |        0 |       32 |        0 |     100% |           |
-| **TOTAL**                                            | **1666** |    **0** |  **158** |    **0** | **100%** |           |
+| **TOTAL**                                            | **1668** |    **0** |  **158** |    **0** | **100%** |           |
 
 
 ## Setup coverage badge
